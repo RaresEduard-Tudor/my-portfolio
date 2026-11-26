@@ -1,13 +1,27 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
+import { MotionConfig } from "framer-motion";
 
 type Theme = "dark" | "light";
 
-const ThemeContext = createContext<{
+interface ThemeContextValue {
   theme: Theme;
+  mounted: boolean;
   toggle: () => void;
-}>({ theme: "dark", toggle: () => {} });
+}
+
+const ThemeContext = createContext<ThemeContextValue>({
+  theme: "light",
+  mounted: false,
+  toggle: () => {},
+});
 
 export function useTheme() {
   return useContext(ThemeContext);
@@ -18,26 +32,31 @@ export default function ThemeProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem("theme") as Theme | null;
-    if (stored) setTheme(stored);
+    // the inline script in layout.tsx already set data-theme before paint
+    if (document.documentElement.getAttribute("data-theme") === "dark") setTheme("dark");
     setMounted(true);
   }, []);
 
-  useEffect(() => {
-    if (!mounted) return;
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-  }, [theme, mounted]);
-
-  const toggle = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
+  const toggle = useCallback(() => {
+    setTheme((prev) => {
+      const next: Theme = prev === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // Ignore storage errors in restricted environments
+      }
+      return next;
+    });
+  }, []);
 
   return (
-    <ThemeContext.Provider value={{ theme, toggle }}>
-      {children}
+    <ThemeContext.Provider value={{ theme, mounted, toggle }}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ThemeContext.Provider>
   );
 }

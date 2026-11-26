@@ -1,22 +1,28 @@
+import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
-import TechDNA from "@/components/TechDNA";
+import Stack from "@/components/Stack";
 import Contact from "@/components/Contact";
-import Navbar from "@/components/Navbar";
 
 export default function Home() {
-  return (
-    <main className="relative">
-      <Navbar />
-      <Hero />
-      <Projects />
-      <TechDNA />
-      <Contact />
+  const year = new Date().getFullYear();
 
-      {/* Footer */}
-      <footer className="border-t border-[var(--border-subtle)] px-6 py-8 text-center text-sm text-[var(--text-muted)]">
-        <p>&copy; 2025 Rares. Built with Next.js, Tailwind CSS &amp; Framer Motion.</p>
+  return (
+    <div id="top" className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+      <Navbar />
+      <main>
+        <Hero />
+        <Projects />
+        <Stack />
+        <Contact />
+      </main>
+
+      <footer className="border-t border-[var(--rule)]">
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-5 py-8 font-mono text-xs text-[var(--ink-3)] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p>Self-hosted on a home server behind a Cloudflare Tunnel</p>
+          <p>&copy; {year} Rares Tudor</p>
+        </div>
       </footer>
-    </main>
+    </div>
   );
 }

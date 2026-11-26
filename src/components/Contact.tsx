@@ -1,61 +1,92 @@
-"use client";
 
-import { motion } from "framer-motion";
-import { FileText, Github, Linkedin } from "lucide-react";
-import SectionHeading from "./SectionHeading";
+import Link from "next/link";
+import SectionHeader from "./SectionHeader";
 
-const GITHUB_URL = "https://github.com/RaresEduard-Tudor";
-const LINKEDIN_URL =
-  "https://www.linkedin.com/in/rares-eduard-tudor-6885952aa/";
-const RESUME_URL = "/cv";
+const CONTACT_LINKS = [
+  {
+    label: "GitHub",
+    value: "github.com/RaresEduard-Tudor",
+    href: "https://github.com/RaresEduard-Tudor",
+    external: true,
+    isRoute: false,
+  },
+  {
+    label: "LinkedIn",
+    value: "in/rares-eduard-tudor",
+    href: "https://www.linkedin.com/in/rares-eduard-tudor-6885952aa/",
+    external: true,
+    isRoute: false,
+  },
+  {
+    label: "Curriculum Vitae",
+    value: "/cv",
+    href: "/cv",
+    external: false,
+    isRoute: true,
+  },
+] as const;
 
 export default function Contact() {
+
   return (
-    <section id="contact" className="px-6 py-24">
-      <div className="mx-auto max-w-5xl">
-        <SectionHeading
-          label="Contact"
-          title="Let's Connect"
-          subtitle="Interested in working together? Reach out directly."
+    <section id="contact" className="scroll-mt-24 pb-24 sm:pb-28">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <SectionHeader
+          index="03"
+          title="Contact"
+          meta="East Flanders, Belgium"
         />
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="mx-auto mt-12 flex max-w-md flex-col items-center gap-4 sm:flex-row sm:justify-center"
+        <div
+          className="grid grid-cols-1 gap-y-10 md:grid-cols-12 md:gap-x-6"
         >
-          <a
-            href={RESUME_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent-blue)] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-blue)]/90 sm:w-auto"
-          >
-            <FileText className="h-4 w-4" />
-            Resume
-          </a>
+          <div className="md:col-span-7">
+            <h3 className="font-sans text-[32px] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--ink)] sm:text-[40px]">
+              Seeking a software engineering internship or junior role.
+            </h3>
+            <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.6] text-[var(--ink-2)]">
+              Available for remote work or roles in Europe. Reach out on
+              LinkedIn, or review the CV and source repositories.
+            </p>
+          </div>
 
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--border-accent)] bg-[var(--bg-card)] px-6 py-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-card-hover)] sm:w-auto"
-          >
-            <Github className="h-4 w-4" />
-            GitHub
-          </a>
+          <ul className="border-t border-[var(--rule)] md:col-span-5">
+            {CONTACT_LINKS.map((item) => {
+              const rowClass =
+                "group flex items-baseline justify-between gap-4 border-b border-[var(--rule)] py-3.5 transition-colors hover:bg-[var(--bg-raised)]";
 
-          <a
-            href={LINKEDIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--border-accent)] bg-[var(--bg-card)] px-6 py-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-card-hover)] sm:w-auto"
-          >
-            <Linkedin className="h-4 w-4" />
-            LinkedIn
-          </a>
-        </motion.div>
+              const content = (
+                <>
+                  <span className="font-mono text-xs uppercase tracking-[0.06em] text-[var(--ink-3)]">
+                    {item.label}
+                  </span>
+                  <span className="min-w-0 truncate font-mono text-xs text-[var(--ink)] transition-colors group-hover:text-[var(--signal)]">
+                    {item.value} {item.external ? "↗" : "→"}
+                  </span>
+                </>
+              );
+
+              return (
+                <li key={item.label}>
+                  {item.isRoute ? (
+                    <Link href={item.href} className={rowClass}>
+                      {content}
+                    </Link>
+                  ) : (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={rowClass}
+                    >
+                      {content}
+                    </a>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </section>
   );

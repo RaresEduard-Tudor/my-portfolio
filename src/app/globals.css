@@ -1,68 +1,97 @@
 @import "tailwindcss";
 
-/* Dark theme (default) */
-:root,
-[data-theme="dark"] {
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #12121a;
-  --bg-card: #16161f;
-  --bg-card-hover: #1c1c28;
-  --border-subtle: #1e1e2e;
-  --border-accent: #2a2a3e;
-  --text-primary: #e4e4e7;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  --accent-blue: #3b82f6;
-  --accent-purple: #8b5cf6;
-  --accent-emerald: #10b981;
-  --accent-amber: #f59e0b;
-  --accent-rose: #f43f5e;
-  --overlay: rgba(0, 0, 0, 0.6);
+@theme inline {
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Light theme */
+/* Light theme ("paper", default) */
+:root,
 [data-theme="light"] {
-  --bg-primary: #f8f9fc;
-  --bg-secondary: #eef0f5;
-  --bg-card: #ffffff;
-  --bg-card-hover: #f3f4f8;
-  --border-subtle: #e2e4ea;
-  --border-accent: #d0d3dc;
-  --text-primary: #1a1a2e;
-  --text-secondary: #4a4a5a;
-  --text-muted: #7a7a8a;
-  --accent-blue: #2563eb;
-  --accent-purple: #7c3aed;
-  --accent-emerald: #059669;
-  --accent-amber: #d97706;
-  --accent-rose: #e11d48;
-  --overlay: rgba(0, 0, 0, 0.4);
+  --bg: #F3F1EC;
+  --bg-raised: #FAF9F6;
+  --ink: #121212;
+  --ink-2: #4A4A46;
+  --ink-3: #6B6A64;
+  --rule: #D9D6CE;
+  --rule-strong: #121212;
+  --signal: #C2410C;
+  --signal-ink: #FAF9F6;
+  --overlay: rgba(18, 18, 18, 0.45);
+
+  /* Legacy tokens mapped for .prose-custom */
+  --bg-secondary: var(--bg);
+  --border-subtle: var(--rule);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--ink-3);
+  --accent-blue: var(--signal);
+  --accent-purple: var(--signal);
+}
+
+/* Dark theme ("graphite") */
+[data-theme="dark"] {
+  --bg: #0F100E;
+  --bg-raised: #171815;
+  --ink: #E9E7E1;
+  --ink-2: #A3A29C;
+  --ink-3: #8A8983;
+  --rule: #2A2B27;
+  --rule-strong: #E9E7E1;
+  --signal: #FF7A2F;
+  --signal-ink: #0F100E;
+  --overlay: rgba(0, 0, 0, 0.68);
+
+  /* Legacy tokens mapped for .prose-custom */
+  --bg-secondary: var(--bg);
+  --border-subtle: var(--rule);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--ink-3);
+  --accent-blue: var(--signal);
+  --accent-purple: var(--signal);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: system-ui, -apple-system, sans-serif;
-  transition: background-color 0.3s, color 0.3s;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
 }
 
 ::selection {
-  background-color: rgba(139, 92, 246, 0.3);
-  color: #fff;
+  background-color: var(--signal);
+  color: var(--signal-ink);
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-accent);
-  border-radius: 3px;
+  background: var(--rule);
 }
-
 /* Markdown prose in project modal */
 .prose-custom {
   color: var(--text-secondary);

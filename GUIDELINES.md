@@ -4,123 +4,70 @@ Reference for maintaining and extending this project.
 
 ---
 
-## Deployment Workflow
+## Deployment
 
-Every push to `main` auto-deploys via Vercel's GitHub integration.
-
-For a manual deploy from the terminal:
+Self-hosted on `rares-server` (Docker Compose, `127.0.0.1:3300`), published through a Cloudflare Tunnel as rarestudor.com.
 
 ```bash
-source ~/.nvm/nvm.sh
-vercel --prod --yes
-```
-
-To update the clean alias after a manual deploy:
-
-```bash
-vercel alias set <new-deployment-url> rares-tudor.vercel.app
-```
-
-GitHub push requires SSH (HTTPS auth doesn't work in WSL):
-
-```bash
-git push origin main   # SSH remote already configured
+cd ~/projects/my-portfolio
+git pull
+docker compose build --pull && docker compose up -d --force-recreate
 ```
 
 ---
 
-## Adding or Updating a Project
+## Design rules
 
-**1. Edit the project list**
+The visual spec is "engineering spec sheet": paper/graphite themes, one orange signal accent, Schibsted Grotesk + JetBrains Mono, hairline rules, numbered mono section headers, project rows instead of cards. Do not add gradients, glows, pill badges, emoji, card shadows or scroll-reveal animations.
 
-Open `src/components/Projects.tsx` and add to the `projects` array:
+---
+
+## Adding or updating a project
+
+Edit the `PROJECTS` array in `src/components/Projects.tsx`:
 
 ```ts
 {
+  index: "06",
   title: "Project Name",
-  problem: "One sentence: what pain does it solve.",
-  solution: "One sentence: how it solves it, with key metrics if any.",
-  tech: ["Tech1", "Tech2"],
-  icon: IconName,           // import from lucide-react
-  accentColor: "var(--accent-blue)",  // see accent vars below
+  description: "One sentence: what it does and how.",
+  stack: ["Tech1", "Tech2"],          // shown as plain mono text
   repoUrl: "https://github.com/RaresEduard-Tudor/...",
-  liveUrl: "https://...",   // optional — shows ExternalLink icon on card
-  span: "sm:col-span-2",    // optional — makes the card wider (use for flagship projects only)
+  liveUrl: "https://...",             // optional
+  flagship: true,                      // optional, one project only
+  facts: ["...", "..."],               // optional, shown for the flagship
 }
 ```
 
-Available accent colors: `--accent-blue` · `--accent-purple` · `--accent-emerald` · `--accent-amber` · `--accent-rose`
+Update the count in the `SectionHeader` meta text ("05 Projects") to match.
 
-**2. Add tech badge config (if new tech)**
+## Stack section
 
-Open `src/components/TechBadge.tsx` and add to `TECH_CONFIG`:
-
-```ts
-"TechName": { color: "#hexcolor", icon: "emoji or short text" },
-```
-
-If a tech has no entry it still renders, just without color.
+Edit `SPEC_ROWS` in `src/components/Stack.tsx` (key/value rows) and the "07 Domains" meta text.
 
 ---
 
-## Updating the Technical DNA Section
+## Theme
 
-Open `src/components/TechDNA.tsx` and edit the `categories` array. Each category has:
+CSS variables in `src/app/globals.css`: `--bg`, `--bg-raised`, `--ink`, `--ink-2`, `--ink-3`, `--rule`, `--rule-strong`, `--signal`. Light is `:root`/`[data-theme="light"]`, dark is `[data-theme="dark"]`.
 
-- `title` — card heading
-- `icon` — Lucide icon component
-- `accentColor` — one of the CSS accent vars
-- `items` — bullet strings, format: `"Category — Detail"`
-
-The grid is `lg:grid-cols-3` — keep it at 3 cards to avoid layout issues.
+The inline script in `src/app/layout.tsx` sets `data-theme` before paint (from `localStorage.theme`, else the OS preference). `ThemeProvider` handles the toggle.
 
 ---
 
-## Theme System
+## README drawer
 
-Themes are CSS custom properties defined in `src/app/globals.css`.
-
-| Variable | Dark | Light | Usage |
-| --- | --- | --- | --- |
-| `--bg-primary` | `#0a0a0f` | `#f8f9fc` | Page background |
-| `--bg-card` | `#16161f` | `#ffffff` | Card backgrounds |
-| `--text-primary` | `#e4e4e7` | `#1a1a2e` | Headings, body |
-| `--text-secondary` | `#a1a1aa` | `#4a4a5a` | Descriptions |
-| `--text-muted` | `#71717a` | `#7a7a8a` | Labels, hints |
-| `--border-subtle` | `#1e1e2e` | `#e2e4ea` | Card borders |
-| `--accent-blue` | `#3b82f6` | `#2563eb` | Primary CTA |
-
-Theme is persisted in `localStorage` under the key `theme` and applied as `data-theme` on `<html>`.
+Clicking a project title opens `ProjectDrawer`, which fetches `README.md` from `raw.githubusercontent.com` (`main`, then `master`). If both fail, it links to the repo. Markdown styles are `.prose-custom` in `globals.css`.
 
 ---
 
-## Resume
-
-Drop `resume.pdf` into the `/public` folder. The Contact section already links to `/resume.pdf`. After adding it, redeploy.
-
----
-
-## Project Modal (README Popup)
-
-Clicking a project card fetches the README from:
-
-```
-https://raw.githubusercontent.com/RaresEduard-Tudor/<repo>/main/README.md
-```
-
-Falls back to `master` branch if `main` returns 404. If both fail, shows a "View on GitHub" fallback link.
-
-The modal renders full Markdown — headings, code blocks, tables, images — via the `.prose-custom` styles in `globals.css`.
-
----
-
-## Key Files at a Glance
+## Key files
 
 | File | What to change |
 | --- | --- |
-| `src/components/Projects.tsx` | Add/remove/edit projects |
-| `src/components/TechBadge.tsx` | Add tech badge colors |
-| `src/components/TechDNA.tsx` | Edit skills/infrastructure section |
-| `src/components/Contact.tsx` | Update GitHub, LinkedIn, Resume URLs |
-| `src/app/globals.css` | Theme colors, markdown prose styles |
-| `public/resume.pdf` | Resume file (add manually) |
+| `src/components/Projects.tsx` | Projects |
+| `src/components/Stack.tsx` | Skills table |
+| `src/components/Hero.tsx` | Intro text, live deployment list |
+| `src/components/Contact.tsx` | GitHub, LinkedIn, CV links |
+| `src/app/globals.css` | Theme tokens, markdown prose, CV print styles |
+| `src/app/cv/page.tsx` | Printable CV |

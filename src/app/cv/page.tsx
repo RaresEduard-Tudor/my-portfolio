@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "CV, Rares-Eduard Tudor",
-  description: "CV of Rares-Eduard Tudor, Full-Stack Engineer specializing in Enterprise Java & AI Infrastructure.",
+  description: "CV of Rares-Eduard Tudor, full-stack developer in Java, .NET, C#, Python and Blazor with a focus on AI.",
 };
+
+const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export default function CVPage() {
   return (
@@ -12,25 +14,28 @@ export default function CVPage() {
       <header className="cv-header">
         <div>
           <h1>Rares-Eduard Tudor</h1>
-          <p className="cv-title">Full-Stack Engineer · Enterprise Java &amp; AI Infrastructure</p>
+          <p className="cv-title">Full-Stack Developer · Java, .NET, Python · AI focus</p>
         </div>
         <ul className="cv-contact">
           <li><a href="mailto:rarestudor5@gmail.com">rarestudor5@gmail.com</a></li>
-          <li><a href="https://rarestudor.com" target="_blank" rel="noopener noreferrer">rarestudor.com</a></li>
-          <li><a href="https://github.com/RaresEduard-Tudor" target="_blank" rel="noopener noreferrer">github.com/RaresEduard-Tudor</a></li>
-          <li>East Flanders, Belgium</li>
+          <li><a href="https://rarestudor.com" {...ext}>rarestudor.com</a></li>
+          <li><a href="https://github.com/RaresEduard-Tudor" {...ext}>github.com/RaresEduard-Tudor</a></li>
+          <li>Eeklo, Belgium</li>
+          <li><a href="/RaresEduard_Tudor_CV_NL.pdf" download>PDF (Dutch)</a></li>
         </ul>
       </header>
 
       <hr className="cv-divider" />
 
-      {/* ── SUMMARY ────────────────────────────────────────── */}
+      {/* ── PROFILE ────────────────────────────────────────── */}
       <section className="cv-section">
         <h2 className="cv-section-title">Profile</h2>
         <p className="cv-body">
-          Applied Computer Science student at HOGENT building full-stack applications and data tooling.
-          Open-source contributor in the MCP ecosystem; self-hosted Ubuntu server for live deployments.
-          Seeking a software engineering internship to work on production systems.
+          Applied Computer Science student at HOGENT and full-stack developer in Java, .NET, C#, Python and Blazor,
+          with a focus on AI. During my internship (from February 2027) I will build an MCP server that lets AI agents
+          carry out tasks in an existing business system, and in my bachelor&rsquo;s thesis I will measure where that
+          assistant is faster, more accurate or cheaper than manual work, and where it is not. I work AI-native, but
+          critically.
         </p>
       </section>
 
@@ -40,60 +45,106 @@ export default function CVPage() {
         <dl className="cv-skills">
           <div className="cv-skill-row">
             <dt>Languages</dt>
-            <dd>Java · Python · TypeScript · JavaScript · C++ · SQL · C#</dd>
+            <dd>Java · Python · TypeScript · JavaScript · C# · C++ · SQL</dd>
           </div>
           <div className="cv-skill-row">
-            <dt>Frontend</dt>
-            <dd>React · Next.js · React Native · Tailwind CSS · HTML/CSS</dd>
+            <dt>AI &amp; integration</dt>
+            <dd>Model Context Protocol (MCP) · FastMCP · JSON-RPC · REST · LLM tooling</dd>
           </div>
           <div className="cv-skill-row">
             <dt>Backend</dt>
-            <dd>Spring Boot 3 · FastAPI · Node.js · REST · JWT · JSON-RPC / MCP</dd>
+            <dd>Spring Boot 4 · .NET · FastAPI · Node.js · JWT</dd>
+          </div>
+          <div className="cv-skill-row">
+            <dt>Frontend</dt>
+            <dd>React · Next.js · Blazor · React Native · Tailwind CSS</dd>
           </div>
           <div className="cv-skill-row">
             <dt>Databases</dt>
             <dd>PostgreSQL · SQLite · Firebase</dd>
           </div>
           <div className="cv-skill-row">
-            <dt>DevOps &amp; Infra</dt>
-            <dd>Docker · Linux (Ubuntu) · Nginx · Git · GitHub Actions · Cron · Playwright</dd>
+            <dt>DevOps</dt>
+            <dd>Docker · Linux (Ubuntu) · Nginx · Git · GitHub Actions (CI/CD)</dd>
           </div>
         </dl>
       </section>
 
-      {/* ── PROJECTS ───────────────────────────────────────── */}
+      {/* ── SOFT SKILLS ────────────────────────────────────── */}
       <section className="cv-section">
-        <h2 className="cv-section-title">Projects</h2>
+        <h2 className="cv-section-title">Soft Skills</h2>
+        <p className="cv-body">
+          Communicative · Team player · Problem solver · Eager to learn · Critical thinker · Independent ·
+          Resilient under pressure · Flexible · Organized
+        </p>
+      </section>
 
-        <div className="cv-project">
-          <div className="cv-project-header">
-            <span className="cv-project-title">CarLogix</span>
-            <span className="cv-project-links">
-              <a href="https://github.com/RaresEduard-Tudor/CarLogix" target="_blank" rel="noopener noreferrer">GitHub</a>
-              {" · "}
-              <a href="https://carlogix.rarestudor.com" target="_blank" rel="noopener noreferrer">carlogix.rarestudor.com</a>
-            </span>
+      {/* ── EDUCATION ──────────────────────────────────────── */}
+      <section className="cv-section">
+        <h2 className="cv-section-title">Education</h2>
+        <div className="cv-entry">
+          <div className="cv-entry-header">
+            <span className="cv-entry-title">Bachelor, Applied Computer Science</span>
           </div>
-          <p className="cv-project-stack">Java · Spring Boot 3 · PostgreSQL · React Native · Docker</p>
+          <p className="cv-entry-sub">HOGENT</p>
           <ul className="cv-bullets">
-            <li>Migrated a NoSQL Firebase app to a relational PostgreSQL schema with strict referential integrity, redesigning the datamodel from scratch.</li>
-            <li>Secured a Spring Boot REST API with JWT-based authentication and role-based access control; Dockerized the full stack for reproducible deployment.</li>
+            <li>
+              <strong>Bachelor&rsquo;s thesis (planned, AI):</strong> impact of an MCP-based AI assistant on the speed,
+              accuracy and cost of Dataverse tasks compared with manual work. Co-supervisor: Flowkify.
+            </li>
           </ul>
         </div>
+      </section>
+
+      {/* ── EXPERIENCE ─────────────────────────────────────── */}
+      <section className="cv-section">
+        <h2 className="cv-section-title">Experience</h2>
+        <div className="cv-entry">
+          <div className="cv-entry-header">
+            <span className="cv-entry-title">Internship, AI/MCP development · Flowkify</span>
+            <span className="cv-entry-date">from Feb 2027 (planned)</span>
+          </div>
+          <ul className="cv-bullets">
+            <li>MCP server that lets AI agents carry out tasks in Microsoft Dataverse, an existing business system.</li>
+          </ul>
+        </div>
+        <div className="cv-entry">
+          <div className="cv-entry-header">
+            <span className="cv-entry-title">RISE, team project for a federal government client · HOGENT</span>
+            <span className="cv-entry-date">Sep – Dec 2026</span>
+          </div>
+          <p className="cv-entry-sub">.NET · PostgreSQL</p>
+          <ul className="cv-bullets">
+            <li>Developer in a realistic project team with business analysts and DevOps; each developer leads the project for one sprint.</li>
+            <li>First project leader: set up Jira and Confluence and organized the first sprint. Content is under NDA.</li>
+          </ul>
+        </div>
+        <div className="cv-entry">
+          <div className="cv-entry-header">
+            <span className="cv-entry-title">Crew member · McDonald&rsquo;s, Maldegem</span>
+            <span className="cv-entry-date">Nov 2023 – present</span>
+          </div>
+          <ul className="cv-bullets">
+            <li>Teamwork under time pressure, alongside full-time studies.</li>
+          </ul>
+        </div>
+      </section>
+
+      {/* ── PROJECTS ───────────────────────────────────────── */}
+      <section className="cv-section">
+        <h2 className="cv-section-title">Open Source &amp; Projects</h2>
+        <p className="cv-body">Every project has a CI/CD pipeline (GitHub Actions); some run self-hosted on my own Ubuntu server.</p>
 
         <div className="cv-project">
           <div className="cv-project-header">
-            <span className="cv-project-title">Threat-IntelD</span>
+            <span className="cv-project-title">Odysseus, contribution</span>
             <span className="cv-project-links">
-              <a href="https://github.com/RaresEduard-Tudor/Threat-IntelD" target="_blank" rel="noopener noreferrer">GitHub</a>
-              {" · "}
-              <a href="https://threat.rarestudor.com" target="_blank" rel="noopener noreferrer">threat.rarestudor.com</a>
+              <a href="https://github.com/arcahyadi/odysseus/commit/016157019c17ac3ab89b70d85205078706f2e5f7" {...ext}>Commit</a>
             </span>
           </div>
-          <p className="cv-project-stack">Python · FastAPI · React · TypeScript · Docker</p>
+          <p className="cv-project-stack">Python · self-hosted AI workspace</p>
           <ul className="cv-bullets">
-            <li>Engineered a FastAPI backend with async I/O running 8 concurrent security checks (VirusTotal, WHOIS, SSL, Google Safe Browsing).</li>
-            <li>Built a React + TypeScript dashboard scoring URLs 0–100 for threat level; containerized with Docker Compose for one-command deployment.</li>
+            <li>Merged bug fix: NameError when registering a model endpoint for a running serve session.</li>
           </ul>
         </div>
 
@@ -101,27 +152,44 @@ export default function CVPage() {
           <div className="cv-project-header">
             <span className="cv-project-title">OBD2-MCP-Server</span>
             <span className="cv-project-links">
-              <a href="https://github.com/RaresEduard-Tudor/obd2-mcp-server" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://github.com/RaresEduard-Tudor/obd2-mcp-server" {...ext}>GitHub</a>
             </span>
           </div>
           <p className="cv-project-stack">Python · FastMCP · SQLite · JSON-RPC</p>
           <ul className="cv-bullets">
-            <li>Open-source MCP server exposing 460 OBD2 diagnostic codes to LLMs via 9 structured tools.</li>
-            <li>Implemented SQLite FTS5 for sub-millisecond offline full-text search with no internet dependency at runtime.</li>
+            <li>Open-source MCP server that exposes 460 OBD2 diagnostic codes to LLMs through 9 structured tools.</li>
+            <li>Chose SQLite FTS5: full-text search in under 1 ms, fully offline, with no external dependencies.</li>
           </ul>
         </div>
 
         <div className="cv-project">
           <div className="cv-project-header">
-            <span className="cv-project-title">F1-Telemetry</span>
+            <span className="cv-project-title">CarLogix</span>
             <span className="cv-project-links">
-              <a href="https://github.com/RaresEduard-Tudor/F1-Telemetry" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://github.com/RaresEduard-Tudor/CarLogix" {...ext}>GitHub</a>
+              {" · "}
+              <a href="https://carlogix.rarestudor.com" {...ext}>carlogix.rarestudor.com</a>
             </span>
           </div>
-          <p className="cv-project-stack">Python · FastF1 · Matplotlib · CLI</p>
+          <p className="cv-project-stack">Java · Spring Boot 4 · PostgreSQL · React Native · Docker</p>
           <ul className="cv-bullets">
-            <li>CLI tool for Formula 1 race data analysis: fastest lap comparisons, full season stats, and two-panel speed-trace visualizations.</li>
-            <li>Local caching via FastF1 for instant replay after first run; outputs structured CSV telemetry for downstream analysis.</li>
+            <li>Migrated a Firebase app to PostgreSQL for strict referential integrity; redesigned the data model from scratch.</li>
+            <li>REST API secured with JWT and role-based access control; Dockerized and deployed through CI/CD.</li>
+          </ul>
+        </div>
+
+        <div className="cv-project">
+          <div className="cv-project-header">
+            <span className="cv-project-title">Threat-IntelD</span>
+            <span className="cv-project-links">
+              <a href="https://github.com/RaresEduard-Tudor/Threat-IntelD" {...ext}>GitHub</a>
+              {" · "}
+              <a href="https://threat.rarestudor.com" {...ext}>threat.rarestudor.com</a>
+            </span>
+          </div>
+          <p className="cv-project-stack">Python · FastAPI · React · TypeScript · Docker</p>
+          <ul className="cv-bullets">
+            <li>Integrated VirusTotal, WHOIS, SSL and Google Safe Browsing into an async FastAPI backend (8 parallel checks) with a React dashboard that gives URLs a threat score from 0 to 100.</li>
           </ul>
         </div>
 
@@ -129,13 +197,12 @@ export default function CVPage() {
           <div className="cv-project-header">
             <span className="cv-project-title">Market-Scraper</span>
             <span className="cv-project-links">
-              <a href="https://github.com/RaresEduard-Tudor/Market-Scraper" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://github.com/RaresEduard-Tudor/Market-Scraper" {...ext}>GitHub</a>
             </span>
           </div>
           <p className="cv-project-stack">Python · Playwright · SQLite · Linux · Cron</p>
           <ul className="cv-bullets">
-            <li>Playwright scraper covering 11 European vehicle markets with configurable filters, SQLite persistence, and CSV export.</li>
-            <li>Deployed to a self-hosted Ubuntu server with cron-scheduled nightly runs and automated data hygiene.</li>
+            <li>Scraper for 11 European vehicle markets (SQLite, CSV export); runs nightly via cron on my own server.</li>
           </ul>
         </div>
       </section>
@@ -145,56 +212,24 @@ export default function CVPage() {
         <h2 className="cv-section-title">Awards</h2>
         <div className="cv-entry">
           <div className="cv-entry-header">
-            <span className="cv-entry-title">1st Place – RoboCup Junior Belgium</span>
+            <span className="cv-entry-title">1st place, RoboCup Junior Belgium · Technopolis</span>
             <span className="cv-entry-date">2023</span>
           </div>
-          <p className="cv-entry-sub">C++ · Micro:bit</p>
-          <ul className="cv-bullets">
-            <li>Collaborated in a 3-person team to design and build a competition robot.</li>
-            <li>Programmed hardware logic in C++ and Micro:bit, securing the gold medal at the national Technopolis event.</li>
-          </ul>
+          <p className="cv-entry-sub">Competition robot with a team of 3; C++ and Micro:bit.</p>
         </div>
       </section>
 
-      {/* ── EDUCATION ──────────────────────────────────────── */}
+      {/* ── LANGUAGES & INTERESTS ──────────────────────────── */}
       <section className="cv-section">
-        <h2 className="cv-section-title">Education</h2>
-        <div className="cv-entry">
-          <div className="cv-entry-header">
-            <span className="cv-entry-title">Bachelor&rsquo;s degree, Applied Information Technology</span>
-            <span className="cv-entry-date">Sep 2023 – Sep 2027</span>
-          </div>
-          <p className="cv-entry-sub">HOGENT · East Flanders, Belgium</p>
-        </div>
-      </section>
-
-      {/* ── EXPERIENCE ─────────────────────────────────────── */}
-      <section className="cv-section">
-        <h2 className="cv-section-title">Experience</h2>
-        <div className="cv-entry">
-          <div className="cv-entry-header">
-            <span className="cv-entry-title">Food Service Worker, McDonald&rsquo;s</span>
-            <span className="cv-entry-date">Nov 2023 – Present</span>
-          </div>
-          <p className="cv-entry-sub">Maldegem, Belgium</p>
-          <ul className="cv-bullets">
-            <li>Maintained a consistent work schedule alongside full-time technical studies, demonstrating reliability under pressure.</li>
-          </ul>
-        </div>
-      </section>
-
-      {/* ── LANGUAGES ──────────────────────────────────────── */}
-      <section className="cv-section">
-        <h2 className="cv-section-title">Languages</h2>
+        <h2 className="cv-section-title">Languages &amp; Interests</h2>
         <dl className="cv-skills">
           <div className="cv-skill-row">
-            <dt>Romanian</dt><dd>Native</dd>
+            <dt>Languages</dt>
+            <dd>Dutch (fluent) · English (professional) · Romanian (native)</dd>
           </div>
           <div className="cv-skill-row">
-            <dt>English</dt><dd>Professional proficiency</dd>
-          </div>
-          <div className="cv-skill-row">
-            <dt>Dutch</dt><dd>Professional proficiency</dd>
+            <dt>Interests</dt>
+            <dd>Cars and mechanics, computers, gaming, football</dd>
           </div>
         </dl>
       </section>
