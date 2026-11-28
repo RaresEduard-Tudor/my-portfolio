@@ -32,7 +32,8 @@ Edit the `PROJECTS` array in `src/components/Projects.tsx`:
   title: "Project Name",
   description: "One sentence: what it does and how.",
   stack: ["Tech1", "Tech2"],          // shown as plain mono text
-  repoUrl: "https://github.com/RaresEduard-Tudor/...",
+  repoUrl: "https://github.com/RaresEduard-Tudor/...", // omit for private/NDA work
+  privateNote: "private repo",         // shown instead of the repo link when repoUrl is omitted
   liveUrl: "https://...",             // optional
   flagship: true,                      // optional, one project only
   facts: ["...", "..."],               // optional, shown for the flagship
