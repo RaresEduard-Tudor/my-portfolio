@@ -65,7 +65,7 @@ export default function ProjectDrawer({
   );
 
   useEffect(() => {
-    if (!project) {
+    if (!project?.repoUrl) {
       setReadme(null);
       setLoading(false);
       setError(false);
@@ -129,9 +129,7 @@ export default function ProjectDrawer({
     }
   }, [project, onClose, triggerRef]);
 
-  const repoPath = project
-    ? project.repoUrl.replace("https://github.com/", "")
-    : "";
+  const repoPath = project?.repoUrl?.replace("https://github.com/", "") ?? "";
 
   return (
     <AnimatePresence>

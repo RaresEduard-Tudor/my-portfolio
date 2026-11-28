@@ -110,7 +110,7 @@ export default function CVPage() {
         </div>
         <div className="cv-entry">
           <div className="cv-entry-header">
-            <span className="cv-entry-title">RISE, team project for a federal government client · HOGENT</span>
+            <span className="cv-entry-title">RISE, team project for a public-sector client · HOGENT</span>
             <span className="cv-entry-date">Sep – Dec 2026</span>
           </div>
           <p className="cv-entry-sub">.NET · PostgreSQL</p>

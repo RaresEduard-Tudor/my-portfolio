@@ -11,7 +11,8 @@ export interface Project {
   flagship?: boolean;
   facts?: string[];
   stack: string[];
-  repoUrl: string;
+  repoUrl?: string; // omitted for private projects
+  privateNote?: string;
   liveUrl?: string;
 }
 
@@ -71,6 +72,22 @@ const PROJECTS: Project[] = [
     stack: ["Python", "FastF1", "Matplotlib", "CLI"],
     repoUrl: "https://github.com/RaresEduard-Tudor/F1-Telemetry",
   },
+  {
+    index: "06",
+    title: "SourceFit",
+    description:
+      "Self-hosted, offline-first workout and daily-goal tracker PWA for Android: IndexedDB on the client syncing to a Hono + SQLite API, shipped as a single hardened Docker container reachable only over Tailscale.",
+    stack: ["TypeScript", "React", "Hono", "SQLite", "PWA", "Docker"],
+    privateNote: "private repo",
+  },
+  {
+    index: "07",
+    title: "RISE",
+    description:
+      "Team project for a public-sector client with business analysts and DevOps, where each developer leads one sprint. I was the first project lead, setting up Jira, Confluence and the first sprint. Project details are under NDA.",
+    stack: [".NET", "PostgreSQL", "Jira", "Confluence"],
+    privateNote: "under NDA",
+  },
 ];
 
 export default function Projects() {
@@ -95,7 +112,7 @@ export default function Projects() {
         <SectionHeader
           index="01"
           title="Work"
-          meta="05 Projects · Click title for README"
+          meta="07 Projects · Click title for README"
         />
 
         <ol className="border-t border-[var(--rule)]">
@@ -121,17 +138,23 @@ export default function Projects() {
               {/* Title + description (+ flagship facts) */}
               <div className="md:col-span-6">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <button
-                    type="button"
-                    onClick={(e) => handleOpen(project, e.currentTarget)}
-                    className={`cursor-pointer text-left font-sans font-bold tracking-[-0.025em] text-[var(--ink)] transition-colors hover:text-[var(--signal)] motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:translate-x-1 ${
-                      project.flagship
-                        ? "text-[26px] leading-tight sm:text-[28px]"
-                        : "text-[22px] leading-tight sm:text-[24px]"
-                    }`}
-                  >
-                    {project.title}
-                  </button>
+                  {project.repoUrl ? (
+                    <button
+                      type="button"
+                      onClick={(e) => handleOpen(project, e.currentTarget)}
+                      className={`cursor-pointer text-left font-sans font-bold tracking-[-0.025em] text-[var(--ink)] transition-colors hover:text-[var(--signal)] motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:translate-x-1 ${
+                        project.flagship
+                          ? "text-[26px] leading-tight sm:text-[28px]"
+                          : "text-[22px] leading-tight sm:text-[24px]"
+                      }`}
+                    >
+                      {project.title}
+                    </button>
+                  ) : (
+                    <h3 className="font-sans text-[22px] font-bold leading-tight tracking-[-0.025em] text-[var(--ink)] sm:text-[24px]">
+                      {project.title}
+                    </h3>
+                  )}
                   {project.flagship && (
                     <span className="hidden font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--signal)] md:inline">
                       Flagship
@@ -161,14 +184,20 @@ export default function Projects() {
 
               {/* Separate links */}
               <div className="flex items-center gap-4 pt-1 font-mono text-xs tracking-[0.02em] md:col-span-2 md:justify-end md:pt-0">
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--ink-2)] underline-offset-4 transition-colors hover:text-[var(--signal)] hover:underline"
-                >
-                  repo &#8599;
-                </a>
+                {project.repoUrl ? (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[var(--ink-2)] underline-offset-4 transition-colors hover:text-[var(--signal)] hover:underline"
+                  >
+                    repo &#8599;
+                  </a>
+                ) : (
+                  <span className="uppercase tracking-[0.06em] text-[var(--ink-3)]">
+                    {project.privateNote}
+                  </span>
+                )}
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
